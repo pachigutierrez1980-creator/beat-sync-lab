@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-blue: #00d4ff;
+  --neon-purple: #a855f7;
+  --neon-pink: #ec4899;
+  --deep-blue: #020510;
+  --deep-purple: #0d0118;
+  --panel-bg: rgba(8, 5, 20, 0.92);
+  --panel-border: rgba(120, 40, 220, 0.25);
+}
+
+body {
+  background-color: #050008;
+  background-image:
+    /* Vinyl grooves - concentric rings */
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0px,
+      transparent 18px,
+      rgba(80, 0, 160, 0.07) 18px,
+      rgba(80, 0, 160, 0.07) 19px
+    ),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0px,
+      transparent 36px,
+      rgba(0, 60, 180, 0.05) 36px,
+      rgba(0, 60, 180, 0.05) 37px
+    ),
+    /* Deep vinyl base gradient */
+    radial-gradient(ellipse at 50% 50%, #0e0025 0%, #020510 40%, #000005 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Vinyl shine overlay via pseudo - applied with a class */
+.vinyl-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 80% at 50% 50%, rgba(100, 0, 200, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 30% 40%, rgba(0, 80, 220, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(100, 0, 200, 0.4), 0 0 35px rgba(80, 0, 180, 0.15), inset 0 0 20px rgba(80,0,180,0.05); }
+  50% { box-shadow: 0 0 25px rgba(120, 0, 255, 0.6), 0 0 55px rgba(100, 0, 220, 0.25), inset 0 0 30px rgba(100,0,220,0.08); }
+}
+
+@keyframes neonPulseBlue {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 100, 255, 0.35), 0 0 30px rgba(0, 80, 200, 0.12); }
+  50% { box-shadow: 0 0 22px rgba(0, 130, 255, 0.55), 0 0 50px rgba(0, 100, 230, 0.22); }
+}
+
+@keyframes tapFlash {
+  0% { 
+    box-shadow: 0 0 40px rgba(120, 0, 255, 0.9), 0 0 80px rgba(80, 0, 200, 0.5), 0 0 120px rgba(50, 0, 150, 0.3);
+    background: linear-gradient(135deg, #5500cc, #8800ff);
+  }
+  100% { 
+    box-shadow: 0 0 15px rgba(100, 0, 200, 0.4), 0 0 30px rgba(80, 0, 180, 0.15);
+    background: linear-gradient(135deg, #1a003a, #0a0060);
+  }
+}
+
+@keyframes bpmGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(0, 212, 255, 0.5); }
+  50% { text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 40px rgba(0, 212, 255, 0.3); }
+}
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes beatPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.neon-pulse { animation: neonPulse 2s ease-in-out infinite; }
+.neon-pulse-blue { animation: neonPulseBlue 2s ease-in-out infinite; }
+.tap-flash { animation: tapFlash 0.4s ease-out forwards; }
+.bpm-glow { animation: bpmGlow 2s ease-in-out infinite; }
+.slide-in { animation: slideIn 0.3s ease-out forwards; }
+.beat-pulse { animation: beatPulse 0.15s ease-out; }
+
+.dj-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(120,40,220,0.1);
+}
+
+.dj-screen {
+  background: linear-gradient(180deg, #010008 0%, #050015 100%);
+  border: 1px solid rgba(0, 180, 255, 0.2);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 160, 255, 0.08);
+}
+
+.dj-pad {
+  transition: all 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dj-pad:active {
+  transform: scale(0.96);
+}
+
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(100,0,255,0.8), rgba(0,100,255,0.6), rgba(100,0,255,0.8), transparent);
+  opacity: 0.6;
+  box-shadow: 0 0 6px rgba(100,0,255,0.4);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 4px; }
